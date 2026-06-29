@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+data/WELFake_Dataset.csv
+*.pkl
+.DS_Store
+data/cleaned_data.csv

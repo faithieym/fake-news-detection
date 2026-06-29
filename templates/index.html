@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 60px auto; padding: 0 20px; }
+        textarea { width: 100%; height: 150px; padding: 10px; font-size: 14px; }
+        button { margin-top: 10px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        .hint { color: #666; font-size: 13px; margin-top: 6px; }
+        .result { margin-top: 20px; padding: 15px; border-radius: 6px; font-size: 18px; font-weight: bold; }
+        .fake { background-color: #fdecea; color: #b71c1c; }
+        .real { background-color: #e8f5e9; color: #1b5e20; }
+    </style>
+</head>
+<body>
+    <h1>Fake News Detector</h1>
+    <form method="POST">
+        <textarea name="news_text" placeholder="Paste a full news article (a few sentences or more) for best results...">{{ user_text }}</textarea>
+        <p class="hint">Tip: this model works best on full article text, not short headlines or single sentences.</p>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result {{ 'fake' if prediction == 'FAKE' else 'real' }}">
+            Prediction: {{ prediction }}
+        </div>
+    {% endif %}
+</body>
+</html>
